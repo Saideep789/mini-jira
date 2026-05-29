@@ -1,0 +1,30 @@
+"use client";
+
+import Sidebar from "./sidebar";
+import Navbar from "./navbar";
+import AiAssistant from "@/components/ai/ai-assistant";
+
+interface DashboardLayoutProps {
+  children: React.ReactNode;
+  searchQuery?: string;
+  onSearchChange?: (q: string) => void;
+}
+
+export default function DashboardLayout({
+  children,
+  searchQuery,
+  onSearchChange,
+}: DashboardLayoutProps) {
+  return (
+    <div className="flex min-h-screen bg-background">
+      <Sidebar />
+      <div className="flex flex-col flex-1 min-w-0">
+        <Navbar searchQuery={searchQuery} onSearchChange={onSearchChange} />
+        <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+          {children}
+        </main>
+      </div>
+      <AiAssistant />
+    </div>
+  );
+}
